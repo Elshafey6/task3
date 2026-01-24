@@ -2,17 +2,17 @@
 {
     class Book
     {
-        public string title;
-        public string author;
+        public string Title;
+        public string Author;
         public int ISBN;
-        public bool available;
+        public bool Available;
 
         public Book(string title, string author, int iSBN)
         {
-            this.title = title;
-            this.author = author;
+            this.Title = title;
+            this.Author = author;
             this.ISBN = iSBN;
-            this.available = true;
+            this.Available = true;
         }
 
     }
@@ -32,10 +32,10 @@
 
             foreach (Book book in Books)
             {
-                if (book.title.ToLower().Contains(title.ToLower()))
+                if (book.Title.ToLower().Contains(title.ToLower()))
                 {
                     Console.WriteLine(
-                        $"Title: {book.title}, Author: {book.author}, ISBN: {book.ISBN}, Available: {book.available}"
+                        $"Title: {book.Title}, Author: {book.Author}, ISBN: {book.ISBN}, Available: {book.Available}"
                     );
                     found = true;
                 }
@@ -53,9 +53,9 @@
             {
                 if (book.ISBN == isbn)
                 {
-                    if (book.available)
+                    if (book.Available)
                     {
-                        book.available = false;
+                        book.Available = false;
                         Console.WriteLine("You have borrowed the book ^_^ ...");
                     }
                     else
@@ -74,7 +74,7 @@
             {
                 if (book.ISBN == isbn)
                 {
-                    book.available = true;
+                    book.Available = true;
                     Console.WriteLine("You have returned the book ^_^ ...");
                     return;
                 }
@@ -96,14 +96,14 @@
                 library.AddBook(new Book("The Pragmatic Programmer", "Andrew Hunt", 101112));
                 library.AddBook(new Book("Design Patterns", "Erich Gamma", 131415));
                 bool running = true;
-                while (running)
+                 Console.WriteLine("1- Add Book");
+                 Console.WriteLine("2- Search Book");
+                 Console.WriteLine("3- Borrow Book");
+                 Console.WriteLine("4- Return Book");
+                 Console.WriteLine("5- Exit");
+            while (running)
                 {
-                    Console.WriteLine("1- Search Book");
-                    Console.WriteLine("2- Borrow Book");
-                    Console.WriteLine("3- Return Book");
-                    Console.WriteLine("4- Exit");
                     Console.Write("Choose: ");
-
                     int choice = Convert.ToInt32(Console.ReadLine());
 
                     switch (choice)
@@ -111,22 +111,31 @@
                         case 1:
                             Console.Write("Enter title: ");
                             string title = Console.ReadLine();
-                            library.Search(title);
+                            Console.Write("Enter author: ");
+                            string author = Console.ReadLine();
+                            Console.Write("Enter ISBN: ");
+                            int isbn = Convert.ToInt32(Console.ReadLine());
+                            library.AddBook(new Book(title, author, isbn));
+                            break;
+                        case 2:
+                            Console.Write("Enter title: ");
+                             title = Console.ReadLine();
+                             library.Search(title);
                             break;
 
-                        case 2:
+                        case 3:
                             Console.Write("Enter ISBN: ");
                             int borrowIsbn = Convert.ToInt32(Console.ReadLine());
                             library.BorrowBook(borrowIsbn);
                             break;
 
-                        case 3:
+                        case 4:
                             Console.Write("Enter ISBN: ");
                             int returnIsbn = Convert.ToInt32(Console.ReadLine());
                             library.ReturnBook(returnIsbn);
                             break;
 
-                        case 4:
+                        case 5:
                             Console.WriteLine("Goodbye ^_^ ");
                             running = false;
                             break;
